@@ -166,7 +166,6 @@ RUN apk --update --no-cache add -t build-dependencies \
     'COMPOSER_CACHE_DIR=/tmp composer install --no-dev --no-interaction --no-ansi' \
   && apk del build-dependencies \
   && rm -rf \
-    .git \
     html/plugins/Test \
     doc/ \
     tests/ \
