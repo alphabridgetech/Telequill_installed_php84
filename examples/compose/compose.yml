@@ -173,18 +173,25 @@ services:
       - "SIDECAR_SNMPTRAPD=1"
     restart: always
 
-  tftpd-hpa:
+  tftpd:
     image: 3x3cut0r/tftpd-hpa:latest
     container_name: telequill_tftpd
-    environment:
-      TZ: ${TZ}
-      CREATE: "1"
-      VERBOSE: "1"
+    ports:
+      - target: 69
+        published: 69
+        protocol: udp
     volumes:
       - "/var/lib/tftpboot:/tftpboot"
-    ports:
-      - "69:69/udp"
-    restart: always
+    environment:
+      - "TZ=${TZ}"
+      - "UID=9069"
+      - "GID=9069"
+      - "CREATE=1"
+      - "SECURE=1"
+      - "VERBOSE=1"
+      - "VERBOSITY=3"
+      - "PORTRANGE=4096:32760"
+    restart: unless-stopped
 
 
 
